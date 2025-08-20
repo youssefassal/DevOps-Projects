@@ -1,0 +1,31 @@
+version: "3.9"
+
+services:
+  web:
+    build: ./app
+    container_name: notes-web
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: rootpassword
+      DB_NAME: notesdb
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    container_name: notes-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: notesdb
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  db_data:
+
